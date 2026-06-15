@@ -3,491 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TraceX - Premium threat scanning & community intelligence</title>
-    <meta name="description" content="Scan files, URLs, domains, and IPs using TraceX's advanced cyber-defence scanning engine. Empowering safe web exploration.">
+    <title>TraceX - Threat Scanner</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Firebase SDKs (Compatibility build — works without a bundler) -->
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
-    <!-- Background Decorators -->
     <div class="bg-grid"></div>
     <div class="bg-glow" id="bg-glow"></div>
-    <div class="bg-glow-secondary"></div>
-    <div class="bg-particles">
-        <div class="particle" style="left: 8%; animation-duration: 18s;"></div>
-        <div class="particle" style="left: 25%; animation-duration: 14s; animation-delay: -3s;"></div>
-        <div class="particle" style="left: 45%; animation-duration: 22s; animation-delay: -5s;"></div>
-        <div class="particle" style="left: 62%; animation-duration: 16s; animation-delay: -8s;"></div>
-        <div class="particle" style="left: 78%; animation-duration: 20s; animation-delay: -2s;"></div>
-        <div class="particle" style="left: 92%; animation-duration: 12s; animation-delay: -10s;"></div>
-    </div>
 
     <!-- NAVBAR -->
     <nav class="navbar">
         <div class="nav-left">
-            <div class="logo" id="logo-home" style="cursor:pointer">
+            <div class="logo">
                 <div class="logo-icon"><div class="logo-inner"></div></div>
                 <span>TraceX</span>
             </div>
-            <ul class="nav-links">
-                <li><a href="#" class="active" id="nav-home">Home</a></li>
-                <li><a href="#" id="nav-dashboard">Dashboard</a></li>
-                <li><a href="#" id="nav-reports">Reports</a></li>
-                <li><a href="#" id="nav-history">History</a></li>
-                <li><a href="#" id="nav-collection">Collection</a></li>
-                <li><a href="#" id="nav-about">About</a></li>
-            </ul>
-        </div>
-        <div class="nav-right">
-            <button class="btn-signin" id="btn-signin-nav">Sign In</button>
-            <button class="btn-signup" id="btn-signup-nav">Sign Up</button>
         </div>
     </nav>
 
-    <!-- ===== HOME / MARKETING LANDING PAGE ===== -->
-    <div id="page-home">
-        <!-- Hero Section -->
-        <header class="hero-marketing">
-            <div class="hero-left">
-                <div class="hero-tag">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>Next-Gen Cybersecurity Protocol</span>
-                </div>
-                <h1 class="hero-headline font-display">
-                    Analyze files & URLs<br>
-                    for <span class="text-gradient-cyan">threats</span> in <span class="text-gradient-purple">realtime</span>
-                </h1>
-                <p class="hero-subhead">
-                    Instantly scan suspicious links, IPs, hashes, or documents using multi-engine telemetry and WHOIS threat intelligence to shield your business environment.
-                </p>
-                <div class="hero-actions">
-                    <a href="#scanner-anchor" class="btn-primary"><i class="fa-solid fa-bolt"></i> Start Scanning</a>
-                    <a href="#features-anchor" class="btn-secondary">Explore Features</a>
-                </div>
-                <div class="hero-trust">
-                    <div class="trust-title">Trusted by security research pioneers</div>
-                    <div class="trust-logos">
-                        <span><i class="fa-solid fa-shield-virus"></i> VirusTotal</span>
-                        <span><i class="fa-solid fa-server"></i> IP-API</span>
-                        <span><i class="fa-solid fa-globe"></i> WHOIS</span>
-                    </div>
-                </div>
+    <!-- MAIN SCAN INTERFACE -->
+    <main class="hero" id="page-home" style="padding-top: 3rem;">
+        <div class="scan-card" style="margin-top: 0; width: 100%; max-width: 820px;">
+            <div class="card-tabs">
+                <button class="tab-btn active" data-tab="url" id="tab-url-btn"><i class="fa-solid fa-link"></i> URL</button>
+                <button class="tab-btn" data-tab="domain" id="tab-domain-btn"><i class="fa-solid fa-globe"></i> Domain</button>
+                <button class="tab-btn" data-tab="ip" id="tab-ip-btn"><i class="fa-solid fa-network-wired"></i> IP</button>
+                <button class="tab-btn" data-tab="file" id="tab-file-btn"><i class="fa-regular fa-file"></i> File</button>
             </div>
-            <div class="hero-right">
-                <div class="scan-console-wrapper">
-                    <div class="scan-console">
-                        <div class="console-header">
-                            <div class="console-dots">
-                                <span></span><span></span><span></span>
-                            </div>
-                            <div class="console-title">TRACEX SYSTEM MONITOR v2.4</div>
+            <div class="card-content">
+                <!-- URL Tab -->
+                <div id="tab-url" class="tab-pane active">
+                    <label for="url-input" class="input-label">Enter a URL to analyze</label>
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-link input-icon"></i>
+                            <input type="text" id="url-input" placeholder="https://example.com" autocomplete="off">
                         </div>
-                        <div class="console-body" id="hero-console-body">
-                            <!-- Injected live mock scans via JS -->
-                        </div>
-                    </div>
-                    <div class="console-glow-under"></div>
-                </div>
-            </div>
-        </header>
-
-        <!-- Interactive Scanner Anchor -->
-        <div id="scanner-anchor" class="landing-scan-container">
-            <div class="landing-scan-card">
-                <div class="card-tabs">
-                    <button class="tab-btn active" data-tab="url" id="tab-url-btn"><i class="fa-solid fa-link"></i> URL</button>
-                    <button class="tab-btn" data-tab="file" id="tab-file-btn"><i class="fa-regular fa-file"></i> File</button>
-                    <button class="tab-btn" data-tab="search" id="tab-search-btn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
-                </div>
-                <div class="card-content">
-                    <!-- URL Tab -->
-                    <div id="tab-url" class="tab-pane active">
-                        <label for="url-input" class="input-label">Enter a URL to analyze</label>
-                        <div class="input-group">
-                            <div class="input-wrapper">
-                                <i class="fa-solid fa-link input-icon"></i>
-                                <input type="text" id="url-input" placeholder="https://suspicious-link.example/malware" autocomplete="off" aria-label="Enter URL to scan">
-                            </div>
-                            <button class="btn-scan" id="btn-scan-url"><i class="fa-solid fa-radar"></i> Scan URL</button>
-                        </div>
-                    </div>
-                    <!-- File Tab -->
-                    <div id="tab-file" class="tab-pane">
-                        <label class="input-label">Upload a document or executable to scan</label>
-                        <div class="file-upload-area" id="drop-zone">
-                            <i class="fa-solid fa-cloud-arrow-up"></i>
-                            <p>Drag and drop a file, or click to select</p>
-                            <input type="file" id="file-input" hidden>
-                            <button class="btn-upload" id="btn-choose-file">Choose File</button>
-                            <p id="file-name-display" style="margin-top:1rem; color:var(--cyan); font-weight:600; font-size:0.95rem;"></p>
-                        </div>
-                        <button class="btn-scan btn-scan-file" id="btn-scan-file" style="display:none; width:100%; justify-content:center;"><i class="fa-solid fa-circle-check"></i> Submit File for Scan</button>
-                    </div>
-                    <!-- Search Tab -->
-                    <div id="tab-search" class="tab-pane">
-                        <label for="search-input" class="input-label">Search for domain, IP address, or SHA-256 file hash</label>
-                        <div class="input-group">
-                            <div class="input-wrapper">
-                                <i class="fa-solid fa-magnifying-glass input-icon"></i>
-                                <input type="text" id="search-input" placeholder="e.g. 1.1.1.1, suspicious-site.com, or md5/sha256 hash" autocomplete="off" aria-label="Search threat db">
-                            </div>
-                            <button class="btn-scan" id="btn-scan-search"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
-                        </div>
-                    </div>
-                    <p class="terms-text">By submitting assets for inspection, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Features Grid Section -->
-        <section id="features-anchor" class="features-section">
-            <div class="section-header">
-                <span class="section-tag">Enterprise Capabilities</span>
-                <h2 class="section-title font-display">Engineered to neutralize digital hazards</h2>
-                <p class="section-subtitle">Real-time threat intelligence layers aggregate details of cyberattacks before they reach your network endpoints.</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card glass-card">
-                    <div class="feature-icon-wrapper"><i class="fa-solid fa-server"></i></div>
-                    <h3 class="feature-title">Multi-Engine Aggregation</h3>
-                    <p class="feature-desc">Scan target objects against 70+ top antivirus vendors and domain blocklists in a single unified action.</p>
-                </div>
-                <div class="feature-card glass-card">
-                    <div class="feature-icon-wrapper"><i class="fa-solid fa-network-wired"></i></div>
-                    <h3 class="feature-title">IP Geolocation Mapping</h3>
-                    <p class="feature-desc">Instantly locate domain registry servers, ISP information, and network organization origins to detect rogue setups.</p>
-                </div>
-                <div class="feature-card glass-card">
-                    <div class="feature-icon-wrapper"><i class="fa-solid fa-robot"></i></div>
-                    <h3 class="feature-title">Gemini AI Narrations</h3>
-                    <p class="feature-desc">Read human-friendly, plain-English security analyses translated by Google Gemini for any suspicious assets.</p>
-                </div>
-                <div class="feature-card glass-card">
-                    <div class="feature-icon-wrapper"><i class="fa-solid fa-globe"></i></div>
-                    <h3 class="feature-title">Registrar WHOIS Extraction</h3>
-                    <p class="feature-desc">Extract creation timelines, expirations, registrar credentials, and ages of domains to expose newborn phishing setups.</p>
-                </div>
-                <div class="feature-card glass-card">
-                    <div class="feature-icon-wrapper"><i class="fa-solid fa-layer-group"></i></div>
-                    <h3 class="feature-title">Community Threat Packs</h3>
-                    <p class="feature-desc">Curate and publish collections of known malicious file hashes, suspicious IPs, or phishing links with other security researchers.</p>
-                </div>
-                <div class="feature-card glass-card">
-                    <div class="feature-icon-wrapper"><i class="fa-solid fa-shield-virus"></i></div>
-                    <h3 class="feature-title">Secure Sandbox Environment</h3>
-                    <p class="feature-desc">Files and URL reports are processed proxy-side ensuring your system is never exposed to active payloads.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- How It Works Section -->
-        <section class="how-it-works">
-            <div class="section-header">
-                <span class="section-tag">Scan Flow</span>
-                <h2 class="section-title font-display">How threat inspection works</h2>
-                <p class="section-subtitle">A simple 3-stage validation cycle detects potential exploits immediately.</p>
-            </div>
-            <div class="steps-container">
-                <div class="step-card">
-                    <div class="step-number">01</div>
-                    <h3 class="step-title">Submit Asset</h3>
-                    <p class="step-desc">Enter a URL link, input an IP address/hash, or upload a document to the secure file drop area.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">02</div>
-                    <h3 class="step-title">Inspect & Crosscheck</h3>
-                    <p class="step-desc">Our backend queries global blocklists, calculates hash signatures, and fetches WHOIS registrar records.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">03</div>
-                    <h3 class="step-title">Receive Telemetry</h3>
-                    <p class="step-desc">View localized, human-friendly risk scores, actions advice, and listen to a narration generated by AI.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Why Section -->
-        <section class="why-section">
-            <div class="why-grid">
-                <div class="why-left">
-                    <h2 class="why-title font-display">Secure your operations with premium security analytics</h2>
-                    <p>Traditional scanning tools give you raw code outputs. TraceX bridges the gap between complex network details and actionable human solutions.</p>
-                    <div class="why-metrics">
-                        <div class="why-metric">
-                            <div class="why-metric-number">70+</div>
-                            <div class="why-metric-label">Antivirus engines compiled</div>
-                        </div>
-                        <div class="why-metric">
-                            <div class="why-metric-number">&lt; 3s</div>
-                            <div class="why-metric-label">Average analysis timeline</div>
-                        </div>
+                        <button class="btn-scan" id="btn-scan-url"><i class="fa-solid fa-magnifying-glass"></i> Scan URL</button>
                     </div>
                 </div>
-                <div class="why-features-list">
-                    <div class="why-feature-row">
-                        <div class="why-feature-check"><i class="fa-solid fa-check"></i></div>
-                        <div class="why-feature-info">
-                            <h4>Plain-English Telemetry Reports</h4>
-                            <p>Read clean security breakdowns describing Trojan, Phishing, Adware, or Stealer behaviors in regular sentences.</p>
+                <!-- Domain Tab -->
+                <div id="tab-domain" class="tab-pane">
+                    <label for="domain-input" class="input-label">Enter a Domain to analyze</label>
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-globe input-icon"></i>
+                            <input type="text" id="domain-input" placeholder="example.com" autocomplete="off">
                         </div>
+                        <button class="btn-scan" id="btn-scan-domain"><i class="fa-solid fa-magnifying-glass"></i> Scan Domain</button>
                     </div>
-                    <div class="why-feature-row">
-                        <div class="why-feature-check"><i class="fa-solid fa-check"></i></div>
-                        <div class="why-feature-info">
-                            <h4>Firebase Cloud Sessions</h4>
-                            <p>Save scan logs directly in your custom dashboard and access global packs with a secure account.</p>
+                </div>
+                <!-- IP Tab -->
+                <div id="tab-ip" class="tab-pane">
+                    <label for="ip-input" class="input-label">Enter an IP address to analyze</label>
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-network-wired input-icon"></i>
+                            <input type="text" id="ip-input" placeholder="8.8.8.8" autocomplete="off">
                         </div>
-                    </div>
-                    <div class="why-feature-row">
-                        <div class="why-feature-check"><i class="fa-solid fa-check"></i></div>
-                        <div class="why-feature-info">
-                            <h4>Zero Client Exposures</h4>
-                            <p>No browser connections are made to analyzed domains. Our proxy handles querying securely.</p>
-                        </div>
+                        <button class="btn-scan" id="btn-scan-ip"><i class="fa-solid fa-magnifying-glass"></i> Scan IP</button>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Testimonials Section -->
-        <section class="testimonials-section">
-            <div class="section-header">
-                <span class="section-tag">Testimonials</span>
-                <h2 class="section-title font-display">Endorsed by Security Professionals</h2>
-                <p class="section-subtitle">What threat analysts and developers say about TraceX.</p>
-            </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card glass-card">
-                    <p class="testimonial-text">"TraceX has significantly reduced our verification time for suspicious links. The plain-English summaries help non-technical team members avoid malware."</p>
-                    <div class="testimonial-user">
-                        <div class="testimonial-avatar">JD</div>
-                        <div>
-                            <div class="testimonial-name">John Doe</div>
-                            <div class="testimonial-role">Lead SOC Analyst, SecureCorp</div>
-                        </div>
+                <!-- File Tab -->
+                <div id="tab-file" class="tab-pane">
+                    <label class="input-label">Upload a file to analyze</label>
+                    <div class="file-upload-area" id="drop-zone">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p>Drag and drop a file, or click to select</p>
+                        <input type="file" id="file-input" hidden>
+                        <button class="btn-upload" id="btn-choose-file">Choose File</button>
+                        <p id="file-name-display" style="margin-top:0.6rem; color:#00c6ff; font-size:0.9rem; font-weight:600;"></p>
                     </div>
+                    <button class="btn-scan btn-scan-file" id="btn-scan-file" style="display:none; margin-top: 0.5rem; width: 100%; justify-content: center;"><i class="fa-solid fa-shield-halved"></i> Scan File</button>
                 </div>
-                <div class="testimonial-card glass-card">
-                    <p class="testimonial-text">"The WHOIS data integration combined with IP geolocations is a game-changer. It makes identifying phishing campaigns incredibly fast."</p>
-                    <div class="testimonial-user">
-                        <div class="testimonial-avatar">AS</div>
-                        <div>
-                            <div class="testimonial-name">Alice Smith</div>
-                            <div class="testimonial-role">Cybersecurity Researcher</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card glass-card">
-                    <p class="testimonial-text">"The dashboard metrics and scan history integrations make keeping track of internal audit files incredibly convenient. A premium product all around."</p>
-                    <div class="testimonial-user">
-                        <div class="testimonial-avatar">MB</div>
-                        <div>
-                            <div class="testimonial-name">Marcus Brown</div>
-                            <div class="testimonial-role">DevOps Engineer, CloudScale</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Pricing Section -->
-        <section class="pricing-section">
-            <div class="section-header">
-                <span class="section-tag">SaaS Pricing</span>
-                <h2 class="section-title font-display">Pricing Plans for Every Tier</h2>
-                <p class="section-subtitle">Choose a tier that fits your threat assessment requirements.</p>
-            </div>
-            <div class="pricing-grid">
-                <!-- Free Tier -->
-                <div class="pricing-card glass-card">
-                    <div class="pricing-tier">Community Starter</div>
-                    <div class="pricing-price">$0 <span>/ forever</span></div>
-                    <p class="pricing-desc">Perfect for occasional URL and file scans with standard engines.</p>
-                    <ul class="pricing-features">
-                        <li><i class="fa-solid fa-check"></i> 50 scans per day</li>
-                        <li><i class="fa-solid fa-check"></i> Standard VirusTotal checks</li>
-                        <li><i class="fa-solid fa-check"></i> Basic WHOIS lookups</li>
-                        <li><i class="fa-solid fa-check"></i> Community threat packs</li>
-                    </ul>
-                    <button class="btn-secondary" style="width:100%; justify-content:center;" onclick="openAuth(true)">Get Started</button>
-                </div>
-                <!-- Pro Tier -->
-                <div class="pricing-card glass-card premium">
-                    <div class="pricing-popular-badge">Recommended</div>
-                    <div class="pricing-tier">Professional Analyst</div>
-                    <div class="pricing-price">$49 <span>/ month</span></div>
-                    <p class="pricing-desc">Advanced features for active security consultants and sysadmins.</p>
-                    <ul class="pricing-features">
-                        <li><i class="fa-solid fa-check"></i> Unlimited scans</li>
-                        <li><i class="fa-solid fa-check"></i> Priority engine API routing</li>
-                        <li><i class="fa-solid fa-check"></i> Google Gemini AI narrations</li>
-                        <li><i class="fa-solid fa-check"></i> Geolocation domain maps</li>
-                        <li><i class="fa-solid fa-check"></i> Save private threat packs</li>
-                    </ul>
-                    <button class="btn-primary" style="width:100%; justify-content:center;" onclick="openAuth(true)">Upgrade to Pro</button>
-                </div>
-                <!-- Enterprise Tier -->
-                <div class="pricing-card glass-card">
-                    <div class="pricing-tier">Enterprise Core</div>
-                    <div class="pricing-price">$199 <span>/ month</span></div>
-                    <p class="pricing-desc">High-volume automated scanner integration for larger operations.</p>
-                    <ul class="pricing-features">
-                        <li><i class="fa-solid fa-check"></i> Priority webhook callbacks</li>
-                        <li><i class="fa-solid fa-check"></i> Dedicated server bandwidth</li>
-                        <li><i class="fa-solid fa-check"></i> Custom API endpoint key</li>
-                        <li><i class="fa-solid fa-check"></i> 24/7 Priority support channel</li>
-                    </ul>
-                    <button class="btn-secondary" style="width:100%; justify-content:center;" onclick="openAuth(true)">Contact Sales</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Box -->
-        <section class="cta-section">
-            <div class="cta-box">
-                <h2 class="cta-title font-display">Neutralize digital threats today</h2>
-                <p class="cta-desc">Protect your computers, credentials, and digital systems. Create a free account or start scanning instantly to check suspicious files.</p>
-                <div class="cta-buttons">
-                    <button class="btn-primary" onclick="openAuth(true)"><i class="fa-solid fa-user-plus"></i> Create Account</button>
-                    <a href="#scanner-anchor" class="btn-secondary">Start Free Scan</a>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <!-- ===== PREMIUM DASHBOARD VIEW (HIDDEN BY DEFAULT) ===== -->
-    <main class="dashboard-view" id="page-dashboard" style="display:none;">
-        <div class="dashboard-header">
-            <div class="dashboard-title-area">
-                <h2>Security Command Center</h2>
-                <p>Welcome back! Monitor your digital asset reputation and scan summaries.</p>
-            </div>
-            <div class="dashboard-actions">
-                <button class="btn-secondary" id="btn-dashboard-newscan"><i class="fa-solid fa-plus"></i> New Scan</button>
-                <button class="btn-primary" id="btn-dashboard-export"><i class="fa-solid fa-file-export"></i> Export Report</button>
-            </div>
-        </div>
-
-        <div class="dashboard-grid">
-            <!-- Left Panel -->
-            <div class="dashboard-panel-left">
-                <!-- Threat score gauge -->
-                <div class="threat-overview-card glass-card">
-                    <h4 class="font-display" style="text-align:left; width:100%;">Security Threat Index</h4>
-                    <div class="radial-score-gauge">
-                        <svg class="radial-svg" viewBox="0 0 160 160">
-                            <circle class="radial-bg" cx="80" cy="80" r="70" />
-                            <circle class="radial-fill" id="dashboard-gauge-fill" cx="80" cy="80" r="70" />
-                        </svg>
-                        <div class="radial-content">
-                            <div class="radial-number" id="dashboard-gauge-number">0%</div>
-                            <div class="radial-label">Threat Level</div>
-                        </div>
-                    </div>
-                    <span class="threat-verdict-tag" id="dashboard-gauge-verdict">Secure Ecosystem</span>
-                </div>
-
-                <!-- Quick actions -->
-                <div class="quick-actions-card glass-card">
-                    <h4 class="font-display">Security Shortcuts</h4>
-                    <div class="quick-actions-grid">
-                        <button class="action-btn" id="shortcut-scan-url">
-                            <i class="fa-solid fa-link"></i>
-                            <span>Scan URL</span>
-                        </button>
-                        <button class="action-btn" id="shortcut-upload-file">
-                            <i class="fa-regular fa-file"></i>
-                            <span>Upload File</span>
-                        </button>
-                        <button class="action-btn" id="shortcut-create-pack">
-                            <i class="fa-solid fa-folder-plus"></i>
-                            <span>New Collection</span>
-                        </button>
-                        <button class="action-btn" id="shortcut-view-packs">
-                            <i class="fa-solid fa-layer-group"></i>
-                            <span>Browse Packs</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Panel -->
-            <div class="dashboard-panel-right">
-                <!-- Statistics metric row -->
-                <div class="stats-cards-row">
-                    <div class="stat-metric-card glass-card scans-total">
-                        <div class="stat-info">
-                            <h5>Scans Executed</h5>
-                            <div class="stat-value" id="db-stat-total">0</div>
-                        </div>
-                        <div class="stat-badge-icon"><i class="fa-solid fa-radar"></i></div>
-                    </div>
-                    <div class="stat-metric-card glass-card scans-threats">
-                        <div class="stat-info">
-                            <h5>Threats Flagged</h5>
-                            <div class="stat-value" id="db-stat-threats" style="color:var(--red);">0</div>
-                        </div>
-                        <div class="stat-badge-icon"><i class="fa-solid fa-bug"></i></div>
-                    </div>
-                    <div class="stat-metric-card glass-card scans-clean">
-                        <div class="stat-info">
-                            <h5>Safe Assets</h5>
-                            <div class="stat-value" id="db-stat-clean" style="color:var(--green);">0</div>
-                        </div>
-                        <div class="stat-badge-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                    </div>
-                </div>
-
-                <!-- Analytics classification sparklines -->
-                <div class="analytics-panel-card glass-card">
-                    <h4 class="font-display">Security Analytics</h4>
-                    <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1.5rem;">Cross-referencing the status classifications of all items scanned by you.</p>
-                    <div class="analytics-content">
-                        <div class="sparklines-wrapper">
-                            <div class="sparkline-row safe">
-                                <span class="sparkline-label"><i class="fa-solid fa-circle-check" style="color:var(--green)"></i> Clean Assets</span>
-                                <div class="sparkline-bar-outer"><div class="sparkline-bar-inner" id="db-bar-clean" style="width: 0%;"></div></div>
-                                <span class="sparkline-value" id="db-val-clean">0%</span>
-                            </div>
-                            <div class="sparkline-row suspicious">
-                                <span class="sparkline-label"><i class="fa-solid fa-triangle-exclamation" style="color:var(--yellow)"></i> Suspicious</span>
-                                <div class="sparkline-bar-outer"><div class="sparkline-bar-inner" id="db-bar-suspicious" style="width: 0%;"></div></div>
-                                <span class="sparkline-value" id="db-val-suspicious">0%</span>
-                            </div>
-                            <div class="sparkline-row threats">
-                                <span class="sparkline-label"><i class="fa-solid fa-circle-xmark" style="color:var(--red)"></i> Malicious threats</span>
-                                <div class="sparkline-bar-outer"><div class="sparkline-bar-inner" id="db-bar-malicious" style="width: 0%;"></div></div>
-                                <span class="sparkline-value" id="db-val-malicious">0%</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Recent scans table -->
-        <div class="recent-activity-card glass-card">
-            <h4 class="font-display">Recent Audits</h4>
-            <div class="table-wrapper">
-                <table class="activity-table">
-                    <thead>
-                        <tr>
-                            <th>Audited Item</th>
-                            <th>Status Class</th>
-                            <th>Confidence</th>
-                            <th>Date Inspect</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="dashboard-scans-tbody">
-                        <!-- Filled via JS -->
-                    </tbody>
-                </table>
             </div>
         </div>
     </main>
@@ -495,480 +83,100 @@
     <!-- ===== SCANNING OVERLAY ===== -->
     <div class="scanning-overlay" id="scanning-overlay">
         <div class="scanning-box">
-            <div class="scan-radar">
-                <div class="radar-circle"></div>
-                <div class="radar-scanner"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="scan-ring">
+                <div class="scan-ring-inner"></div>
             </div>
-            <p class="scan-status-text" id="scan-status-text">Initializing security telemetry...</p>
+            <p class="scan-status-text" id="scan-status-text">Initializing scan engines...</p>
             <div class="scan-progress-bar"><div class="scan-progress-fill" id="scan-progress-fill"></div></div>
-            <p class="scan-count-text" id="scan-count-text">0 / 72 engines queried</p>
+            <p class="scan-count-text" id="scan-count-text">0 / 72 engines checked</p>
         </div>
     </div>
 
-    <!-- ===== HUMAN-FRIENDLY REPORTS RESULTS PAGE (HIDDEN BY DEFAULT) ===== -->
-    <main class="results-page" id="page-results" style="display:none;">
-        <!-- Banner -->
+    <!-- ===== RESULTS PAGE ===== -->
+    <main class="results-page" id="page-results" style="display:none; padding-top: 2rem;">
+        <!-- Top: verdict banner -->
         <div class="result-banner" id="result-banner">
             <div class="banner-inner">
                 <i class="fa-solid fa-circle-check banner-icon" id="banner-icon"></i>
-                <span id="banner-text">Verifying asset security status...</span>
+                <span id="banner-text">No security vendors flagged this URL</span>
             </div>
             <div class="banner-actions">
-                <button class="banner-btn btn-secondary" id="btn-reanalyze"><i class="fa-solid fa-rotate-right"></i> Reanalyze</button>
-                <button class="banner-btn btn-secondary" id="btn-newsearch"><i class="fa-solid fa-magnifying-glass"></i> New Scan</button>
-                <button class="banner-btn voice-btn btn-secondary" id="btn-voice"><i class="fa-solid fa-volume-high"></i> AI Voice</button>
+                <button class="banner-btn" id="btn-newsearch"><i class="fa-solid fa-magnifying-glass"></i> New Scan</button>
             </div>
         </div>
 
-        <!-- AI Voice Narration Transcripts -->
-        <div class="voice-panel" id="voice-panel" style="display:none;">
-            <div class="voice-panel-header">
-                <i class="fa-solid fa-robot"></i>
-                <span>AI Risk Assessment Voiceover</span>
-                <div class="voice-wave" id="voice-wave">
-                    <span></span><span></span><span></span><span></span><span></span>
+        <!-- Meta block -->
+        <div class="result-meta-block">
+            <div class="meta-left">
+                <!-- Score gauge -->
+                <div class="gauge-wrapper" style="position: relative; width: 110px; height: 110px;">
+                    <svg viewBox="0 0 120 120" class="gauge-svg" id="gauge-svg" style="width:100%; height:100%; transform:rotate(-90deg);">
+                        <circle cx="60" cy="60" r="50" class="gauge-bg" style="fill:none; stroke:rgba(255,255,255,0.05); stroke-width:8;"/>
+                        <circle cx="60" cy="60" r="50" class="gauge-fill" id="gauge-fill"
+                            stroke-dasharray="314" stroke-dashoffset="314" style="fill:none; stroke:#22d3a3; stroke-width:8; stroke-linecap:round; transition:stroke-dashoffset 1.5s ease, stroke 0.5s;"/>
+                    </svg>
+                    <div class="gauge-label" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                        <span class="gauge-score" id="gauge-score" style="font-size:2rem; font-weight:800; color:#22d3a3;">0</span>
+                        <span class="gauge-total" id="gauge-total" style="font-size:0.8rem; color:var(--text-muted);">/ 72</span>
+                    </div>
+                </div>
+                <div class="gauge-legend">
+                    <span class="legend-label" id="legend-label">Community Score</span>
+                    <span class="legend-num" id="legend-num">0</span>
                 </div>
             </div>
-            <p class="voice-transcript" id="voice-transcript"></p>
-        </div>
-
-        <!-- Human-Readable Report Card -->
-        <div class="human-report-card glass-card">
-            <div class="report-summary-block">
-                <div class="risk-narrative">
-                    <span class="section-tag" style="margin-bottom:0.6rem;">Risk Assessment</span>
-                    <h3 id="report-risk-title">Evaluating asset risk...</h3>
-                    <p class="narrative-text" id="report-risk-description">Our analytics engine is parsing security vendor outputs to render a plain-English assessment of the scanned target.</p>
-                    <div class="action-card" id="report-action-card">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                        <div>
-                            <h5 id="report-action-title">Action Recommended</h5>
-                            <p id="report-action-text">Analysis in progress.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="report-visuals-block">
-                    <div class="metric-gauge-row">
-                        <!-- Score gauge -->
-                        <div class="gauge-wrapper" style="width: 100px; height: 100px; position:relative;">
-                            <svg viewBox="0 0 120 120" class="gauge-svg">
-                                <circle cx="60" cy="60" r="50" class="gauge-bg" style="fill:none; stroke:rgba(255,255,255,0.05); stroke-width:8;"/>
-                                <circle cx="60" cy="60" r="50" class="gauge-fill" id="gauge-fill"
-                                    stroke-dasharray="314" stroke-dashoffset="314" style="fill:none; stroke-width:8; stroke-linecap:round; transition: stroke-dashoffset 1s ease-out;"/>
-                            </svg>
-                            <div class="gauge-label" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                                <span class="gauge-score" id="gauge-score" style="font-size:1.8rem; font-weight:800; font-family:var(--font-display);">0</span>
-                                <span class="gauge-total" id="gauge-total" style="font-size:0.7rem; color:var(--text-muted);">/ 72</span>
-                            </div>
-                        </div>
-                        <div class="confidence-display">
-                            <div class="confidence-title">Confidence Level</div>
-                            <div class="confidence-val" id="report-confidence-val">0%</div>
-                            <span class="confidence-scale" id="report-confidence-desc">Engine consensus rate</span>
-                        </div>
-                    </div>
-                    <div class="threat-breakdown-wrapper">
-                        <h4>Telemetry consensus</h4>
-                        <div class="breakdown-bars">
-                            <div class="breakdown-row malicious">
-                                <span class="breakdown-lbl">Malicious</span>
-                                <div class="breakdown-progress-outer"><div class="breakdown-progress-inner" id="breakdown-bar-malicious" style="width: 0%;"></div></div>
-                                <span class="breakdown-num" id="breakdown-num-malicious">0</span>
-                            </div>
-                            <div class="breakdown-row suspicious">
-                                <span class="breakdown-lbl">Suspicious</span>
-                                <div class="breakdown-progress-outer"><div class="breakdown-progress-inner" id="breakdown-bar-suspicious" style="width: 0%;"></div></div>
-                                <span class="breakdown-num" id="breakdown-num-suspicious">0</span>
-                            </div>
-                            <div class="breakdown-row clean">
-                                <span class="breakdown-lbl">Safe & Clean</span>
-                                <div class="breakdown-progress-outer"><div class="breakdown-progress-inner" id="breakdown-bar-clean" style="width: 0%;"></div></div>
-                                <span class="breakdown-num" id="breakdown-num-clean">0</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="meta-center">
+                <p class="meta-url" id="meta-url">https://example.com</p>
+                <p class="meta-domain" id="meta-domain">example.com</p>
+                <div class="meta-tags" id="meta-tags"></div>
+            </div>
+            <div class="meta-right">
+                <div class="meta-stat"><span class="ms-label">Status</span><span class="ms-val" id="ms-status">200</span></div>
+                <div class="meta-stat"><span class="ms-label">Content type</span><span class="ms-val" id="ms-content">text/html</span></div>
+                <div class="meta-stat"><span class="ms-label">Last Analysis Date</span><span class="ms-val" id="ms-date">just now</span></div>
             </div>
         </div>
 
-        <!-- Target Meta Info -->
-        <div class="target-metadata-card glass-card">
-            <div class="metadata-grid">
-                <div class="metadata-left">
-                    <div class="metadata-title-line" id="meta-url">https://suspicious-link.example/file</div>
-                    <div class="metadata-subtitle-line" id="meta-domain">suspicious-link.example</div>
-                    <div class="metadata-tags" id="meta-tags">
-                        <!-- Tags injected dynamically -->
-                    </div>
-                </div>
-                <div class="metadata-right">
-                    <div class="meta-stat-node"><div class="meta-stat-lbl">Verdict Status</div><div class="meta-stat-val" id="ms-status">Scanned</div></div>
-                    <div class="meta-stat-node"><div class="meta-stat-lbl">Content Description</div><div class="meta-stat-val" id="ms-content">webpage</div></div>
-                    <div class="meta-stat-node"><div class="meta-stat-lbl">Inspect Timeline</div><div class="meta-stat-val" id="ms-date">just now</div></div>
-                </div>
+        <!-- Result Tabs -->
+        <div class="res-tabs-wrapper">
+            <div class="res-tabs">
+                <button class="res-tab active" data-rtab="detection">DETECTION</button>
+                <button class="res-tab" data-rtab="details">DETAILS</button>
+                <button class="res-tab" data-rtab="relations">LOCATION</button>
             </div>
         </div>
 
-        <!-- Navigation Tabs for results detail views -->
-        <div class="results-tabs-bar">
-            <button class="result-tab-trigger active" data-rtab="detection">Detections</button>
-            <button class="result-tab-trigger" data-rtab="details">Technical Specs</button>
-            <button class="result-tab-trigger" data-rtab="relations">Geolocations</button>
-            <button class="result-tab-trigger" data-rtab="community">Community Reports</button>
-        </div>
-
-        <!-- Tab contents details -->
         <div class="res-content-wrap">
-            <!-- Detection tab pane -->
+            <!-- DETECTION TAB -->
             <div id="rtab-detection" class="res-pane active">
-                <div class="vendor-grid-container">
-                    <div class="vendor-grid-header">
-                        <span class="vendor-grid-title">Security engine breakdown list</span>
-                        <div class="vendor-filter-chips" id="vendor-filter-bar">
-                            <!-- Injected dynamically via JS -->
-                        </div>
-                    </div>
-                    <div class="vendor-table-grid collapsed" id="vendor-grid">
-                        <!-- Vendor rows generated by JS -->
-                    </div>
-                    <div class="toggle-vendors-wrapper" id="vendor-show-more">
-                        <button class="btn-toggle-vendors" id="btn-toggle-vendors">View all results <i class="fa-solid fa-chevron-down"></i></button>
+                <div class="vendor-section-header">
+                    <span>Security vendors' analysis</span>
+                </div>
+                <div class="vendor-filter-bar" id="vendor-filter-bar"></div>
+                <div class="vendor-grid-wrapper">
+                    <div class="vendor-table-grid collapsed" id="vendor-grid"></div>
+                    <div class="vendor-show-more" id="vendor-show-more">
+                        <button class="btn-show-more" id="btn-toggle-vendors">
+                            View all results <i class="fa-solid fa-chevron-down"></i>
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Details tab pane -->
+            <!-- DETAILS TAB -->
             <div id="rtab-details" class="res-pane">
-                <div class="details-list" id="details-table">
-                    <!-- Technical detailed rows -->
-                </div>
+                <div class="details-table" id="details-table"></div>
             </div>
 
-            <!-- Geolocation Location pane -->
+            <!-- LOCATION TAB -->
             <div id="rtab-relations" class="res-pane">
-                <div class="geo-container" id="location-content">
-                    <!-- Geolocation details injected dynamically -->
-                </div>
-            </div>
-
-            <!-- Community pane -->
-            <div id="rtab-community" class="res-pane">
-                <div class="community-votes" id="community-votes">
-                    <!-- Community vote details -->
+                <div id="location-content" class="location-grid">
+                    <!-- Geolocation details will be injected here -->
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- ===== SUBMIT THREAT REPORT PAGE ===== -->
-    <main class="reports-page" id="page-reports" style="display:none; padding-top:4rem;">
-        <div class="glass-card" style="width:100%; max-width:900px; margin: 0 auto;">
-            <div class="section-header" style="text-align:left; margin-bottom:2rem; margin-left:0;">
-                <span class="section-tag">Analyst Report submission</span>
-                <h2 class="section-title font-display">Submit a Threat Report</h2>
-                <p class="section-subtitle">Expose a false-negative, list zero-day exploits, or file malicious URLs for verification.</p>
-            </div>
-            <form class="auth-form" id="reports-form">
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
-                    <div class="auth-input-group">
-                        <label for="report-name">Your Name</label>
-                        <div class="input-wrapper">
-                            <i class="fa-regular fa-user input-icon"></i>
-                            <input type="text" id="report-name" placeholder="John Doe" required>
-                        </div>
-                    </div>
-                    <div class="auth-input-group">
-                        <label for="report-email">Email Address</label>
-                        <div class="input-wrapper">
-                            <i class="fa-regular fa-envelope input-icon"></i>
-                            <input type="email" id="report-email" placeholder="you@example.com" required>
-                        </div>
-                    </div>
-                </div>
-                <div class="auth-input-group">
-                    <label for="report-content">Report details</label>
-                    <textarea id="report-content" placeholder="Please list details of the threat, domain names, hashes, or evidence..." rows="6" required style="background:rgba(7, 8, 14, 0.6); border:1px solid var(--glass-border); border-radius:10px; padding:1.2rem; color:#ffffff; font-size:0.95rem; resize:vertical; outline:none; font-family:var(--font-sans);"></textarea>
-                </div>
-                <button class="btn-primary auth-submit" type="submit" style="align-self:flex-start; padding-left:2rem; padding-right:2rem;"><i class="fa-solid fa-paper-plane"></i> File report</button>
-            </form>
-        </div>
-    </main>
-
-    <!-- ===== HISTORY PAGE ===== -->
-    <main class="dashboard-view" id="page-history" style="display:none;">
-        <div class="dashboard-header" style="margin-bottom:2rem;">
-            <div class="dashboard-title-area">
-                <h2>Scan History Registry</h2>
-                <p>Track audit history and past inspections saved to your account.</p>
-            </div>
-            <button class="btn-secondary" id="btn-clear-history" style="border-color:rgba(240,69,96,0.3); color:var(--red);"><i class="fa-solid fa-trash-can"></i> Clear All Registry</button>
-        </div>
-
-        <!-- History statistics metrics row -->
-        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-bottom:3rem;">
-            <div class="stat-metric-card glass-card scans-total">
-                <div class="stat-info">
-                    <h5>Inspected Total</h5>
-                    <div class="stat-value" id="hist-stat-total">0</div>
-                </div>
-                <div class="stat-badge-icon"><i class="fa-solid fa-radar"></i></div>
-            </div>
-            <div class="stat-metric-card glass-card scans-threats">
-                <div class="stat-info">
-                    <h5>Threats Logged</h5>
-                    <div class="stat-value" id="hist-stat-malicious" style="color:var(--red);">0</div>
-                </div>
-                <div class="stat-badge-icon"><i class="fa-solid fa-bug"></i></div>
-            </div>
-            <div class="stat-metric-card glass-card scans-clean">
-                <div class="stat-info">
-                    <h5>Safe Logs</h5>
-                    <div class="stat-value" id="hist-stat-safe" style="color:var(--green);">0</div>
-                </div>
-                <div class="stat-badge-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            </div>
-        </div>
-
-        <!-- Filter control chips -->
-        <div style="display:flex; align-items:center; gap:1.2rem; margin-bottom:2.2rem;">
-            <span style="color:var(--text-muted); font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Filter registry:</span>
-            <div style="display:flex; gap:0.6rem;">
-                <button class="vendor-chip active" data-hfilter="all">All Audits</button>
-                <button class="vendor-chip" data-hfilter="malicious">Malicious Targets</button>
-                <button class="vendor-chip" data-hfilter="safe">Safe Assets</button>
-            </div>
-        </div>
-
-        <!-- Grid layout container -->
-        <div class="packs-grid" id="history-grid">
-            <!-- Scan log cards dynamic injection -->
-        </div>
-
-        <!-- Null history empty state -->
-        <div class="glass-card" id="history-empty" style="display:none; flex-direction:column; align-items:center; justify-content:center; padding:6rem 2rem; border-style:dashed; text-align:center;">
-            <div class="forgot-icon-wrap"><i class="fa-solid fa-clock-rotate-left"></i></div>
-            <h3 style="font-family:var(--font-display); font-size:1.5rem; margin-bottom:0.5rem;">Audit Registry Empty</h3>
-            <p style="color:var(--text-muted); max-width:400px; margin-bottom:2rem;">Start scanning links or files. Scans saved to this account will appear here.</p>
-            <button class="btn-primary" onclick="goHome()"><i class="fa-solid fa-search"></i> Open Scanner</button>
-        </div>
-    </main>
-
-    <!-- ===== INTELLIGENCE COLLECTIONS PAGE ===== -->
-    <main class="dashboard-view" id="page-collection" style="display:none;">
-        <div class="dashboard-header" style="margin-bottom:2rem;">
-            <div class="dashboard-title-area">
-                <h2>Community Labs & Packs</h2>
-                <p>Curate, investigate, and collaborate on threat intelligence packs.</p>
-            </div>
-            <button class="btn-primary" id="btn-open-col-modal"><i class="fa-solid fa-plus"></i> Create Collection</button>
-        </div>
-
-        <!-- Search Collection -->
-        <div style="margin-bottom:2.5rem;">
-            <div class="input-wrapper">
-                <i class="fa-solid fa-magnifying-glass input-icon" style="color:var(--purple);"></i>
-                <input type="text" id="collection-search-input" placeholder="Search curated lists by pack name, keyword, or asset details..." autocomplete="off" style="border-radius:15px; padding-left:3.2rem; background:rgba(14, 18, 30, 0.45);">
-            </div>
-        </div>
-
-        <!-- Collections empty state -->
-        <div class="glass-card" id="collection-empty" style="display:none; flex-direction:column; align-items:center; justify-content:center; padding:6rem 2rem; border-style:dashed; text-align:center;">
-            <div class="forgot-icon-wrap" style="background:rgba(122, 104, 255, 0.1); color:var(--purple);"><i class="fa-solid fa-folder-open"></i></div>
-            <h3 style="font-family:var(--font-display); font-size:1.5rem; margin-bottom:0.5rem;">No Collections Found</h3>
-            <p style="color:var(--text-muted); max-width:400px; margin-bottom:2rem;">Create a threat intel repository to structure malicious indicators for audits.</p>
-            <button class="btn-primary" id="btn-col-empty-create"><i class="fa-solid fa-plus"></i> Create Pack</button>
-        </div>
-
-        <!-- Collections grid -->
-        <div class="packs-grid" id="collection-grid">
-            <!-- Dynamic packages -->
-        </div>
-    </main>
-
-    <!-- ===== ABOUT PAGE ===== -->
-    <main class="about-view" id="page-about" style="display:none;">
-        <div class="glass-card">
-            <div class="section-header" style="text-align:left; margin-bottom:2rem; margin-left:0;">
-                <span class="section-tag">Operational Intel</span>
-                <h2 class="section-title font-display">About TraceX</h2>
-                <p class="section-subtitle">Secure community-driven scanning analytics.</p>
-            </div>
-            <div class="about-card">
-                <p><strong>TraceX</strong> is a premium threat scanning portal designed to evaluate files, links, IPs, and hashes for malware signatures and malicious intent in real-time. By leveraging proxy API routing to VirusTotal engines and WHOIS registrar blocklists, we deliver detailed security telemetry reports.</p>
-                <p>Users can submit code components or domain targets to check signatures immediately. TraceX structures vendor scores into clean, plain-English summaries so that teams can mitigate cyber attacks immediately, with no complex reading required.</p>
-                <p>The **Community Labs** section allows developers and analysts to build collections of malicious indicators. Curating shared registries improves system defences across organizations by keeping researchers informed of active campaigns.</p>
-                <p>TraceX handles scans server-side. Target files or URLs are never run on your local machine, keeping your devices completely safe from payloads.</p>
-            </div>
-            <div style="margin-top:2.5rem;">
-                <button class="btn-secondary" onclick="goHome()"><i class="fa-solid fa-arrow-left"></i> Back to Scan</button>
-            </div>
-        </div>
-    </main>
-
-    <!-- ===== MODAL: CREATE COLLECTION ===== -->
-    <div class="auth-modal" id="modal-collection" style="display:none;">
-        <div class="auth-box collection-modal-box">
-            <button class="auth-close" id="btn-close-col-modal"><i class="fa-solid fa-xmark"></i></button>
-            <div class="auth-header">
-                <div class="logo-icon auth-logo"><div class="logo-inner"></div></div>
-                <h2>Create Curated Intel Pack</h2>
-                <p>Compile malicious hashes or URLs for security audits.</p>
-            </div>
-
-            <div class="auth-form" style="gap:1rem;">
-                <div class="auth-input-group">
-                    <label>Collection Name</label>
-                    <div class="input-wrapper">
-                        <i class="fa-solid fa-folder-open input-icon" style="color:var(--purple);"></i>
-                        <input type="text" id="col-title" placeholder="e.g. Q2 Ransomware Indicators" required>
-                    </div>
-                </div>
-
-                <div class="auth-input-group">
-                    <label>Description (Optional)</label>
-                    <textarea id="col-description" placeholder="List active payload notes or threat characteristics..." rows="3" style="background:rgba(7, 8, 14, 0.6); border:1px solid var(--glass-border); border-radius:10px; padding:0.8rem; color:#ffffff; font-size:0.9rem; resize:vertical; outline:none; font-family:var(--font-sans);"></textarea>
-                </div>
-
-                <div class="auth-input-group">
-                    <label>Visibility Setting</label>
-                    <div style="display:flex; gap:1rem; margin-top:0.4rem;">
-                        <button type="button" class="btn-secondary active" data-vis="private" id="btn-vis-private" style="flex:1; justify-content:center; padding:0.6rem;"><i class="fa-solid fa-lock"></i> Private Pack</button>
-                        <button type="button" class="btn-secondary" data-vis="public" id="btn-vis-public" style="flex:1; justify-content:center; padding:0.6rem;"><i class="fa-solid fa-earth-americas"></i> Public Lab</button>
-                    </div>
-                </div>
-
-                <!-- Collection Items List -->
-                <div style="margin-top:1rem; text-align:left;">
-                    <label style="font-size:0.8rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:0.6rem;">Packs Item List</label>
-                    <div id="col-items-container" style="display:flex; flex-direction:column; gap:0.8rem; max-height:200px; overflow-y:auto; padding-right:4px;">
-                        <!-- Row template -->
-                        <div class="col-item-row" style="display:grid; grid-template-columns:120px 1fr 34px; gap:0.5rem; align-items:center;">
-                            <select class="col-item-type" style="background:rgba(7,8,14,0.6); border:1px solid var(--glass-border); color:white; border-radius:8px; padding:0.6rem; outline:none; font-size:0.85rem;">
-                                <option value="hash">File Hash</option>
-                                <option value="file">File (Auto Hash)</option>
-                                <option value="url">URL Link</option>
-                                <option value="domain">Domain Name</option>
-                                <option value="ip">IP Address</option>
-                            </select>
-                            <input type="text" class="col-item-value" placeholder="Enter target..." style="background:rgba(7,8,14,0.6); border:1px solid var(--glass-border); color:white; border-radius:8px; padding:0.6rem; outline:none; font-size:0.85rem;">
-                            <button class="btn-remove-row" style="color:var(--red); font-size:1.1rem; opacity:0.7; cursor:pointer;"><i class="fa-solid fa-trash-can"></i></button>
-                        </div>
-                    </div>
-                    <button class="btn-secondary" id="btn-add-col-item" style="margin-top:0.8rem; width:100%; border-style:dashed; padding:0.5rem; justify-content:center; font-size:0.85rem;"><i class="fa-solid fa-plus"></i> Add Item Row</button>
-                </div>
-
-                <div style="display:flex; gap:1rem; margin-top:1.5rem;">
-                    <button class="btn-secondary" id="btn-cancel-collection" style="flex:1; justify-content:center;">Cancel</button>
-                    <button class="btn-primary" id="btn-save-collection" style="flex:1.5; justify-content:center;">Save Pack</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===== MODAL: VIEW COLLECTION ===== -->
-    <div class="auth-modal" id="modal-view-collection" style="display:none;">
-        <div class="auth-box collection-modal-box" style="max-width:650px;">
-            <button class="auth-close" id="btn-close-view-col-modal"><i class="fa-solid fa-xmark"></i></button>
-            <div class="auth-header" style="text-align:left; align-items:flex-start; margin-bottom:1.5rem;">
-                <h2 id="view-col-title" style="color:var(--cyan); font-family:var(--font-display);">Collection Details</h2>
-                <p id="view-col-desc" style="line-height:1.5; margin-top:0.4rem; color:var(--text-muted);">Details compiled in this curated threat registry.</p>
-            </div>
-
-            <div style="margin-top:1.5rem;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; background:rgba(255,255,255,0.02); padding:0.8rem 1rem; border-radius:8px; border:1px solid var(--glass-border);">
-                    <h5 style="color:#ffffff; font-family:var(--font-display); margin:0; font-size:0.9rem;">Intelligence Indicators</h5>
-                    <button class="btn-primary" id="btn-share-collection" style="font-size:0.75rem; padding:0.4rem 0.8rem;"><i class="fa-solid fa-copy"></i> Copy Registry Data</button>
-                </div>
-                <div id="view-col-items" style="display:flex; flex-direction:column; gap:0.8rem; max-height:300px; overflow-y:auto; padding-right:4px;">
-                    <!-- Rows dynamic injection -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===== MODAL: SECURITY AUTH ===== -->
-    <div class="auth-modal" id="auth-modal">
-        <div class="auth-box">
-            <button class="auth-close" id="auth-close"><i class="fa-solid fa-xmark"></i></button>
-            <div class="auth-header">
-                <div class="logo-icon auth-logo"><div class="logo-inner"></div></div>
-                <h2 id="auth-title">Welcome back</h2>
-                <p id="auth-subtitle">Sign in to TraceX to access threat tracking.</p>
-            </div>
-
-            <form class="auth-form" id="auth-form">
-                <div class="auth-input-group" id="auth-name-group" style="display:none;">
-                    <label for="auth-name">Full Name</label>
-                    <div class="input-wrapper">
-                        <i class="fa-regular fa-user input-icon"></i>
-                        <input type="text" id="auth-name" placeholder="John Doe">
-                    </div>
-                </div>
-
-                <div class="auth-input-group">
-                    <label for="auth-email">Email Address</label>
-                    <div class="input-wrapper">
-                        <i class="fa-regular fa-envelope input-icon"></i>
-                        <input type="email" id="auth-email" placeholder="you@example.com" required>
-                    </div>
-                </div>
-
-                <div class="auth-input-group" id="auth-password-group">
-                    <label for="auth-password">Account Password</label>
-                    <div class="input-wrapper">
-                        <i class="fa-solid fa-lock input-icon"></i>
-                        <input type="password" id="auth-password" placeholder="••••••••" required>
-                    </div>
-                    <span class="forgot-password-link" id="forgot-password-link">Forgot password?</span>
-                </div>
-
-                <button type="submit" class="auth-submit" id="auth-submit-btn">Sign In</button>
-            </form>
-
-            <!-- Password Reset Section (Hidden) -->
-            <div class="forgot-password-view" id="forgot-password-view" style="display:none;">
-                <div class="forgot-icon-wrap"><i class="fa-solid fa-key"></i></div>
-                <h3>Recover Password</h3>
-                <p>Provide your email address to receive a recovery link.</p>
-                <div class="auth-input-group" style="margin-top:1.5rem; margin-bottom:1.5rem;">
-                    <label for="forgot-email">Account Email</label>
-                    <div class="input-wrapper">
-                        <i class="fa-regular fa-envelope input-icon"></i>
-                        <input type="email" id="forgot-email" placeholder="you@example.com">
-                    </div>
-                </div>
-                <button class="auth-submit" id="forgot-submit-btn" style="width:100%;"><i class="fa-solid fa-paper-plane"></i> Send Link</button>
-                <div class="forgot-status" id="forgot-status"></div>
-            </div>
-
-            <div class="auth-divider"><span>or continue with</span></div>
-
-            <div style="display:flex; flex-direction:column; gap:0.6rem;">
-                <button class="auth-google-btn" id="auth-google-btn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" style="fill:#ffffff;">
-                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                    </svg>
-                    <span class="auth-provider-text">Google Account</span>
-                </button>
-                <button class="auth-github-btn" id="auth-github-btn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" style="fill:#ffffff;">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                    <span class="auth-provider-text">GitHub Account</span>
-                </button>
-            </div>
-
-            <div class="auth-footer">
-                <p id="auth-toggle-text">Don't have an account? <span id="auth-toggle-btn">Sign Up</span></p>
-                <p id="forgot-back-text" style="display:none;"><span id="forgot-back-btn"><i class="fa-solid fa-arrow-left" style="margin-right:6px;"></i>Back to Login</span></p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Script loading -->
     <script src="app.js"></script>
 </body>
 </html>

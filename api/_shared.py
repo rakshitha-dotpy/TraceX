@@ -19,6 +19,23 @@ VT_API_KEY = os.environ.get("VT_API_KEY")
 VT_BASE    = "https://www.virustotal.com/api/v3"
 HEADERS    = {"x-apikey": VT_API_KEY} if VT_API_KEY else {}
 
+# Monkeypatch requests to catch unconfigured API keys
+_original_get = requests.get
+_original_post = requests.post
+
+def _patched_get(url, *args, **kwargs):
+    if "virustotal.com" in url and not VT_API_KEY:
+        raise ValueError("VT_API_KEY not configured")
+    return _original_get(url, *args, **kwargs)
+
+def _patched_post(url, *args, **kwargs):
+    if "virustotal.com" in url and not VT_API_KEY:
+        raise ValueError("VT_API_KEY not configured")
+    return _original_post(url, *args, **kwargs)
+
+requests.get = _patched_get
+requests.post = _patched_post
+
 GEMINI_KEY    = os.environ.get("GEMINI_KEY")
 GEMINI_MODELS = ["gemini-1.5-flash", "gemini-1.5-flash-8b", "gemini-pro"]
 GEMINI_BASE   = "https://generativelanguage.googleapis.com/v1beta/models"
