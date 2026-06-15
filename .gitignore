@@ -1,0 +1,31 @@
+# ==============================================================================
+# TraceX - Git Exclusions
+# ==============================================================================
+
+# Local configuration overrides
+.env
+.env.local
+.env.*.local
+
+# Python caches and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE and System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Vercel deployment assets
+.vercel/
+
+# Agentic scratch logs and metadata
+.gemini/
+brain/
+scratch/
+task.md
+implementation_plan.md
+walkthrough.md
+*~

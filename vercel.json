@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/scan/url", "destination": "/api/scan-url.py" },
+    { "source": "/api/scan/file", "destination": "/api/scan-file.py" },
+    { "source": "/api/scan/domain", "destination": "/api/scan-domain.py" },
+    { "source": "/api/scan/ip", "destination": "/api/scan-ip.py" },
+    { "source": "/api/poll", "destination": "/api/poll.py" },
+    { "source": "/api/get-upload-url", "destination": "/api/get-upload-url.py" },
+    { "source": "/api/search", "destination": "/api/search.py" },
+    { "source": "/api/voice-analysis", "destination": "/api/voice-analysis.py" },
+    { "source": "/api/whois", "destination": "/api/whois.py" },
+    { "source": "/api/(.*)", "destination": "/server.py" }
+  ],
+  "functions": {
+    "api/*.py": {
+      "maxDuration": 10,
+      "memory": 512
+    }
+  }
+}
